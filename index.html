@@ -3,6 +3,13 @@
 <title>OmkarLabs · Pairway: Dot Connect Puzzle</title>
 <meta name="description" content="Pairway is a calm dot connect puzzle by OmkarLabs. Link every pair of colours and never cross a line.">
 <link rel="icon" href="icon.png">
+<meta property="og:title" content="Pairway: Dot Connect Puzzle">
+<meta property="og:description" content="Link every pair of colours and never cross a line. Free on Google Play.">
+<meta property="og:image" content="https://omkarlabs-games.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omkarlabs-games.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#ffeec2,#ffd6c6 50%,#e3d4ff);min-height:100vh;color:#2b215a;display:flex;align-items:center;justify-content:center;text-align:center}
 main{padding:40px 24px;max-width:520px}
@@ -10,12 +17,18 @@ img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 24px rgba(90,6
 h1{font-size:40px;margin:18px 0 6px}
 p{font-size:18px;line-height:1.5;color:#4a3f80}
 a.btn{display:inline-block;margin-top:18px;font-weight:800;font-size:18px;color:#2b215a;text-decoration:none;background:linear-gradient(180deg,#dcd2ff,#b8a3ff);border-bottom:5px solid #957ce8;border-radius:999px;padding:14px 28px}
-footer{margin-top:36px;font-size:14px;color:#6a5f9a}
-footer a{color:#5b3df5}
+a.btn{animation:bounce 1.8s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+a.btn:active{animation:none;transform:translateY(2px);border-bottom-width:3px}
+@keyframes bounce{0%,55%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-12px) scale(1.03)}38%{transform:translateY(0) scale(.98,1.02)}46%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){a.btn{animation:none}}
 </style></head>
 <body><main>
 <img src="icon.png" alt="Pairway app icon">
 <h1>Pairway</h1>
 <p>A calm dot connect puzzle. Link every pair of colours and never cross a line. 180 levels, a Daily Challenge and Hand Picked puzzles.</p>
-<a class="btn" href="https://play.google.com/store/apps/details?id=com.vikkyomkar.pairway">Get it on Google Play</a>
+<a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.vikkyomkar.pairway">Get it on Google Play</a>
+<script>
+// On Android, open the Play Store app directly (works inside Instagram/Facebook's in-app browser); web link stays as fallback.
+if(/Android/i.test(navigator.userAgent)){var w='https://play.google.com/store/apps/details?id=com.vikkyomkar.pairway';document.getElementById('play').href='intent://details?id=com.vikkyomkar.pairway#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(w)+';end';}
+</script>
 </main></body></html>
